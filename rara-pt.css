@@ -66,6 +66,33 @@ nav {
   border-radius: 16px;
 }
 .hero::before, .cta-section::before { display: none; }
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #202d2d;
+}
+.hero::before {
+  display: block;
+  z-index: -1;
+  inset: 0 0 0 34%;
+  background:
+    linear-gradient(90deg, #202d2d 0%, #202d2dd9 23%, #202d2d00 73%),
+    url("https://rara-wellness-hub.saeromi0722.chatgpt.site/assets/rara-class101-stretch.webp") 65% 28% / cover no-repeat;
+}
+.hero > :is(.hero-eyebrow, .hero-headline, .hero-sub, .hero-checks, .hero-btn) {
+  opacity: 1;
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: pt-portrait-in 850ms ease-out both; }
+  .hero > .hero-headline { animation: pt-headline-in 500ms ease-out both; }
+}
+@keyframes pt-portrait-in {
+  from { opacity: .68; transform: scale(1.025); }
+}
+@keyframes pt-headline-in {
+  from { opacity: .84; transform: translateY(5px); }
+}
 .hero .hero-headline, .cta-section .cta-headline { color: var(--ivory); font-size: clamp(2rem, 5.5vw, 3.75rem); }
 .hero .hero-headline em, .cta-section .cta-headline em, .hero-eyebrow { color: var(--accent); }
 .hero-sub, .hero-check, .cta-sub, .cta-item, .location-note { color: #dde3dd; }
@@ -107,7 +134,18 @@ footer .footer-logo { color: var(--gold); }
   .price-row-amount { font-size: 1.12rem; }
   .special-box { padding-inline: 14px; }
 }
+@media (max-width: 690px) {
+  .hero { padding-top: clamp(161px, 49vw, 268px); }
+  .hero::before {
+    inset: 0 0 auto;
+    height: clamp(192px, 55vw, 295px);
+    background:
+      linear-gradient(0deg, #202d2d 0%, #202d2d00 46%),
+      url("https://rara-wellness-hub.saeromi0722.chatgpt.site/assets/rara-class101-stretch.webp") 64% 24% / cover no-repeat;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
