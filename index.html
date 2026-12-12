@@ -1047,6 +1047,48 @@ footer {
 
 </style>
 <link rel="stylesheet" href="./rara-pt.css">
+<style>
+body{--accent:#f5dfbf}
+nav,.hero,.cta-section{width:min(100% - 40px,1030px);border:0;border-radius:10px}
+nav{margin:10px auto 7px;background:none;color:#152a2d;padding:0}
+nav :is(.nav-logo,.nav-handle,.nav-cta,.nav-cta:hover){color:inherit}
+.hero{padding:clamp(35px,6vw,74px) clamp(24px,5vw,54px);min-height:490px}
+.hero::before{inset:0 0 0 36%;background:linear-gradient(90deg,#24212c 0,#24212cbd 24%,transparent 60%),var(--pt-portrait) 48% 76% / 118% auto no-repeat}
+.hero .hero-headline{font-size:clamp(2rem,4.6vw,3.66rem);line-height:1.18;margin-bottom:20px}
+.hero .hero-headline em{color:#f7dabb}
+.hero .hero-sub{max-width:43%;line-height:1.72;font-size:1rem;margin-bottom:20px;word-break:keep-all}
+.hero .hero-checks{display:flex;flex-direction:row;flex-wrap:wrap;gap:7px 12px;margin:0 0 25px;color:#f4ebdf;font-size:.88rem}
+.hero-checks span+span{border-left:1px solid #fff5;padding-left:12px}
+.pt-quick{color:inherit;margin-left:15px;display:inline-flex;min-height:46px;align-items:center;font-weight:650;font-size:.93rem;text-underline-offset:5px;text-decoration:underline}
+.pt-cta-links{display:flex;align-items:center;flex-wrap:wrap}.hero .hero-btn,.cta-section .btn-kakao{opacity:1;animation:none;background:#f5dfbf;border-radius:6px}
+.review-photo{border-radius:7px;cursor:zoom-in}
+.review-photo:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.review-grid{gap:12px}
+#reviews,#pricing,#contact{scroll-margin-top:12px}
+#pt-photo{margin:auto;border:none;background:#1d2328;color:#fff;padding:0;border-radius:10px;overflow:auto;max-height:94dvh;max-width:94vw}
+#pt-photo::backdrop{background:#0a151cee}
+#pt-photo img{display:block;width:min(94vw,480px);height:auto;max-height:80dvh;object-fit:contain;background:#10161b}
+.pt-review-controls{display:flex;align-items:center;gap:8px;padding:5px 8px;justify-content:space-between}
+.pt-review-controls button{font:600 .92rem var(--body-font);border:0;border-radius:6px;background:#ffffff15;color:white;cursor:pointer;min-height:44px;padding:0 14px}
+@media(max-width:768px){
+ nav,.hero,.cta-section{width:calc(100% - 30px)}
+ .hero{padding:clamp(206px,65vw,360px) 18px 22px}
+ .hero::before{inset:0 0 auto;height:clamp(220px,70vw,385px);background:linear-gradient(0deg,#24212c,transparent 36%),var(--pt-portrait) 51% 64% / 125% auto no-repeat}
+ .hero .hero-headline{font-size:clamp(1.8rem,8.2vw,3rem)}
+ .hero .hero-sub{max-width:none;font-size:.96rem}
+ .hero .hero-checks{font-size:.8rem;gap:7px;margin-bottom:16px}
+ .hero-checks span+span{padding-left:7px}
+ .hero .hero-btn{width:100%;display:flex;justify-content:center;align-items:center}
+ .hero .pt-quick{margin:7px 18px 0 0}
+ .review-grid{grid-template-columns:1fr 1fr;gap:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .reveal.visible{animation:pt-rise .54s cubic-bezier(.18,.75,.24,1) backwards}
+ @keyframes pt-rise{from{opacity:.68;transform:translateY(13px)}}
+ .hero-btn,.btn-kakao,.oneday-card{transition:transform .22s}
+ @media(hover:hover){.hero-btn:hover,.btn-kakao:hover,a.oneday-card:hover{transform:translateY(-3px)}}
+}
+</style>
 </head>
 <body>
 
@@ -1062,21 +1104,12 @@ footer {
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-eyebrow">이새롬 코치 · 1:1 오프라인 PT 모집</div>
-  <h1 class="hero-headline">
-    몸을 바꾸고<br>
-    운동을 이해하고<br>
-    <em>더 똑똑해지는 PT</em>
-  </h1>
-  <p class="hero-sub">내 몸에 맞는 동작과 강도를 배우고, 혼자서도 이어갈 운동 루틴을 정해요.</p>
-  <div class="hero-checks">
-    <div class="hero-check"><span class="check-dot"></span>체형이 바뀝니다</div>
-    <div class="hero-check"><span class="check-dot"></span>근육이 정확히 쓰입니다</div>
-    <div class="hero-check"><span class="check-dot"></span>다이어트 원리를 이해하게 됩니다</div>
-    <div class="hero-check"><span class="check-dot"></span>내 몸을 스스로 관리할 수 있게 됩니다</div>
-  </div>
-  <a href="#contact" class="hero-btn">
-    카카오톡으로 상담하기
-  </a>
+  <h1 class="hero-headline">내 몸에 맞게,<br><em>혼자서도 자신 있게.</em></h1>
+  <p class="hero-sub">스쿼트를 할 때 어디에 힘을 줘야 할까요? 자세와 움직임을 함께 살피고, 다음 운동에서 스스로 점검할 기준을 익혀요.</p>
+  <div class="hero-checks"><span>1:1 코칭</span><span>회당 50분</span><span>센터 일일 이용권 포함</span></div>
+  <div class="pt-cta-links"><a href="#contact" class="hero-btn">1:1 PT 상담하기</a>
+  <a href="#pricing" class="pt-quick">수강료 보기</a>
+  <a href="#reviews" class="pt-quick">회원 후기</a></div>
 </section>
 
 <div class="divider"></div>
@@ -1294,7 +1327,7 @@ footer {
 <div class="divider"></div>
 
 <!-- REVIEWS -->
-<section class="reviews-section">
+<section class="reviews-section" id="reviews">
   <div class="section-inner">
     <div class="section-label reveal">실제 변화</div>
     <h2 class="section-title reveal">라라어트 PT<br><em>회원들의 변화</em></h2>
@@ -1481,7 +1514,7 @@ footer {
     스스로 관리할 수 있는<br>
     <em>사람이 되는 PT</em>
   </h2>
-  <p class="cta-sub reveal">선착순 모집 중입니다</p>
+  <p class="cta-sub reveal">1:1 오프라인 PT 상담</p>
   <p class="cta-sub reveal" id="pt-inquiry-guide">첫 메시지에 운동 목표와 지금까지 해본 운동을 알려주세요. 가능한 요일이나 시간대가 있으면 함께 적어주세요.</p>
   <a href="https://open.kakao.com/o/s6mpg1qe" class="btn-kakao reveal" id="kakao-btn" aria-describedby="pt-inquiry-guide">
     <span class="kakao-icon">💬</span>
@@ -1500,6 +1533,32 @@ footer {
 </footer>
 
 <script>
+const pictures = [...document.querySelectorAll('.review-photo img')];
+const viewer=document.createElement('dialog');
+viewer.id='pt-photo';
+viewer.setAttribute('aria-label','PT 회원 후기 확대');
+if(typeof viewer.showModal==='function'){
+ viewer.innerHTML='<img alt=""><div class="pt-review-controls"><button type="button">이전</button><span aria-live="polite"></span><button type="button">다음</button><button type="button" autofocus>닫기</button></div>';
+ document.body.append(viewer);
+ let n=0;
+ const show=i=>{
+  n=(i+pictures.length)%pictures.length;
+  const img=viewer.querySelector('img');
+  img.src=pictures[n].src;
+  img.alt=pictures[n].alt;
+  viewer.querySelector('span').textContent=(n+1)+' / '+pictures.length;
+ };
+ const [prev,next,close]=viewer.querySelectorAll('button');
+ prev.onclick=()=>show(n-1);next.onclick=()=>show(n+1);close.onclick=()=>viewer.close();
+ viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)};
+ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+ pictures.forEach((img,i)=>{
+  const b=img.parentElement;
+  b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label',img.alt+' 크게 보기');
+  b.onclick=()=>{show(i);viewer.showModal()};
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}};
+ });
+}
 // Reveal on scroll
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
