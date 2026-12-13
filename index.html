@@ -1661,17 +1661,25 @@ pages.addEventListener('click',e=>{if(Date.now()<cancelClickUntil){e.stopPropaga
   const today = () => Math.floor((Date.now() + 9 * 3600000) / 86400000);
   const day = today();
   const key = 'pace-pt-' + day;
+  const mainKey = 'pt-' + day;
+  let main = false;
   try {
-    if (location.hash === '#' + key) {
+    const url = new URL(location.href);
+    if (url.searchParams.get('rara_course') === mainKey) {
+      url.searchParams.delete('rara_course');
+      history.replaceState({ ...history.state, paceSource: null, raraCourse: mainKey }, '', url);
+      main = true;
+    } else if (location.hash === '#' + key) {
       history.replaceState({ ...history.state, paceSource: key }, '', location.pathname + location.search);
-    } else if (history.state?.paceSource !== key) return;
+    } else if (history.state?.raraCourse === mainKey) main = true;
+    else if (history.state?.paceSource !== key) return;
   } catch { return; }
   const kakao = 'https://open.kakao.com/o/s6mpg1qe';
   const link = document.querySelector('a[href="' + kakao + '"]');
   if (!link) return;
   function openInquiry(event) {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1) || today() !== day) return;
-    link.href = 'https://hyrox-pace-lab-kr.saeromi0722.chatgpt.site/inquiry/pt#' + day;
+    link.href = main ? 'https://rara-wellness-hub.saeromi0722.chatgpt.site/kakao-inquiry.html#' + mainKey : 'https://hyrox-pace-lab-kr.saeromi0722.chatgpt.site/inquiry/pt#' + day;
     setTimeout(() => { link.href = kakao; }, 0);
   }
   link.addEventListener('click', openInquiry);
