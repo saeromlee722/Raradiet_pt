@@ -1089,6 +1089,14 @@ nav :is(.nav-logo,.nav-handle,.nav-cta,.nav-cta:hover){color:inherit}
  @media(hover:hover){.hero-btn:hover,.btn-kakao:hover,a.oneday-card:hover{transform:translateY(-3px)}}
 }
 </style>
+<style>
+#pt-mobile-inquiry[hidden]{display:none}
+#pt-mobile-inquiry{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:14px;min-height:49px;padding:9px 25px;background:#192831;color:#fff8e6;box-shadow:0 5px 24px #10263035;border:1px solid #ffffff42;border-radius:99px;text-decoration:none;white-space:nowrap;font-size:15px;font-weight:700}
+#pt-mobile-inquiry span{color:#f2d0a0}
+#pt-mobile-inquiry:focus-visible{outline:3px solid #b77c42;outline-offset:3px}
+@media (max-width:760px){html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:no-preference){#pt-mobile-inquiry:not([hidden]){animation:inquiry-in .3s ease-out both}@keyframes inquiry-in{from{opacity:.4;transform:translate(-50%,6px)}}}
+</style>
 </head>
 <body>
 
@@ -1573,6 +1581,23 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 reveals.forEach(el => observer.observe(el));
+</script>
+<a id="pt-mobile-inquiry" href="#contact" hidden>수업 가능 일정 문의하기 <span aria-hidden="true">↗</span></a>
+<script>
+(() => {
+  const link=document.getElementById('pt-mobile-inquiry');
+  const intro=document.getElementById('top');
+  const contact=document.getElementById('contact');
+  let frame=0;
+  const update=()=>{
+    frame=0;
+    link.hidden=innerWidth>760||innerHeight<500||intro.getBoundingClientRect().bottom>innerHeight*.38||contact.getBoundingClientRect().top<innerHeight+12||!!document.querySelector('dialog[open]');
+  };
+  function queue(){if(!frame)frame=requestAnimationFrame(update)}
+  for(const name of ['scroll','resize','pageshow'])addEventListener(name,queue,{passive:true});
+  new MutationObserver(queue).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  queue();
+})();
 </script>
 </body>
 </html>
