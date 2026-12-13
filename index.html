@@ -1655,5 +1655,28 @@ pages.addEventListener('click',e=>{if(Date.now()<cancelClickUntil){e.stopPropaga
   setInterval(()=>sync(),60000);
   sync();
 })();
-</script></body>
+</script><script>
+(() => {
+  // The Pace Lab handoff contains only the service and Korea calendar day.
+  const today = () => Math.floor((Date.now() + 9 * 3600000) / 86400000);
+  const day = today();
+  const key = 'pace-pt-' + day;
+  try {
+    if (location.hash === '#' + key) {
+      history.replaceState({ ...history.state, paceSource: key }, '', location.pathname + location.search);
+    } else if (history.state?.paceSource !== key) return;
+  } catch { return; }
+  const kakao = 'https://open.kakao.com/o/s6mpg1qe';
+  const link = document.querySelector('a[href="' + kakao + '"]');
+  if (!link) return;
+  function openInquiry(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1) || today() !== day) return;
+    link.href = 'https://hyrox-pace-lab-kr.saeromi0722.chatgpt.site/inquiry/pt#' + day;
+    setTimeout(() => { link.href = kakao; }, 0);
+  }
+  link.addEventListener('click', openInquiry);
+  link.addEventListener('auxclick', openInquiry);
+})();
+</script>
+</body>
 </html>
